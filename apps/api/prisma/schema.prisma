@@ -1,0 +1,94 @@
+generator client {
+  provider   = "prisma-client-js"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(PETANI)
+  status    Status   @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  fields Field[]
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  PETANI
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum AreaUnit {
+  HECTARE
+  METER_SQUARE
+}
+
+enum HarvestUnit {
+  KILOGRAM
+  TON
+  LITER
+  PIECE
+}
+
+enum HarvestQuality {
+  GRADE_A
+  GRADE_B
+  GRADE_C
+  REJECT
+}
+
+model Field {
+  id            String   @id @default(uuid())
+  farmerId      String   @map("farmer_id")
+  name          String
+  area          Float
+  areaUnit      AreaUnit @map("area_unit")
+  province      String
+  city          String
+  soilType      String?  @map("soil_type")
+  mainCommodity String?  @map("main_commodity")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  farmer   User      @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  harvests Harvest[]
+
+  @@index([farmerId])
+  @@index([province, city])
+  @@map("fields")
+}
+
+model Harvest {
+  id        String          @id @default(uuid())
+  fieldId   String          @map("field_id")
+  date      DateTime
+  commodity String
+  quantity  Float
+  unit      HarvestUnit     @default(KILOGRAM)
+  quality   HarvestQuality?
+  price     Float?
+  notes     String?
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+
+  field Field @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([fieldId])
+  @@index([date])
+  @@map("harvests")
+}

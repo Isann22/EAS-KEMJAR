@@ -1,0 +1,381 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────
+   DESIGN SYSTEM — JejakTani (Starbucks-inspired)
+   Ref: openspec/specs/DESIGN.md
+   ───────────────────────────────────────────── */
+
+@theme inline {
+  /* ── Font ───────────────────────────────── */
+  /**
+   * --font-sans  → Inter (substitusi SoDoSans)
+   * --font-serif → Lora (substitusi Lander Tall — editorial headlines only)
+   * Ref: DESIGN.md §3 Typography
+   */
+  --font-sans:    var(--font-inter, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  --font-heading: var(--font-sans);
+  --font-serif:   var(--font-lora, "Iowan Old Style", Georgia, serif);
+
+  /* ── Type Scale (DESIGN.md §3 Hierarchy) ── */
+  /* Anchored to browser default 1rem = 16px   */
+  --text-micro:   0.8125rem;  /* ~13px — active float-label, micro-copy    */
+  --text-sm:      0.875rem;   /* ~14px — button label, metadata, form      */
+  --text-body:    1rem;       /* 16px  — default body copy (text-3)        */
+  --text-large:   1.1875rem;  /* ~19px — hero intro, feature-band body     */
+  --text-h2:      1.5rem;     /* 24px  — section title weight 400          */
+  --text-h1:      1.5rem;     /* 24px  — primary heading weight 600, green */
+  --text-hero-sm: 1.75rem;    /* ~28px — landing section sub-headlines     */
+  --text-hero:    2.25rem;    /* 36px  — secondary hero heading            */
+  --text-hero-lg: 3.125rem;   /* ~50px — display / largest hero            */
+
+  /* ── Brand Green Tier ───────────────────── */
+  --color-brand-green:        #006241; /* Starbucks Green  — headings, primary brand signal    */
+  --color-brand-accent:       #00754A; /* Green Accent     — filled CTA, floating button       */
+  --color-brand-house:        #1E3932; /* House Green      — footer, feature bands, dark surfs */
+  --color-brand-uplift:       #2b5148; /* Green Uplift     — decorative accents, dark gradient */
+  --color-brand-light:        #d4e9e2; /* Green Light      — form valid tint, light surfaces   */
+
+  /* ── Gold (Rewards only) ────────────────── */
+  --color-gold:               #cba258;
+  --color-gold-light:         #dfc49d;
+  --color-gold-lightest:      #faf6ee;
+
+  /* ── Surface ────────────────────────────── */
+  --color-canvas:             #f2f0eb; /* Neutral Warm — primary page canvas */
+  --color-ceramic:            #edebe9; /* Ceramic      — section separators   */
+  --color-surface-cool:       #f9f9f9; /* Neutral Cool — dropdowns, form wraps */
+  --color-surface:            #ffffff; /* White        — cards, modals         */
+
+  /* ── Text ───────────────────────────────── */
+  --color-text:               rgba(0,0,0,0.87);  /* Primary text on light bg   */
+  --color-text-soft:          rgba(0,0,0,0.58);  /* Secondary / metadata       */
+  --color-text-white:         rgba(255,255,255,1);
+  --color-text-white-soft:    rgba(255,255,255,0.70);
+  --color-text-rewards:       #33433d;           /* Rewards page text only     */
+
+  /* ── Semantic ───────────────────────────── */
+  --color-destructive:        #c82014;
+  --color-warning:            #fbbc05;
+  --color-valid-tint:         hsl(160 32% 87% / 33%);
+  --color-invalid-tint:       hsl(4 82% 43% / 5%);
+
+  /* ── Border ─────────────────────────────── */
+  --color-border:             #d6dbde;
+  --color-border-focus:       #00754A;
+
+  /* ── Radius ─────────────────────────────── */
+  --radius-card:              12px;   /* Cards, modals, menu tiles  */
+  --radius-btn:               50px;   /* All buttons — full pill    */
+  --radius-circle:            50%;    /* Avatars, Frap CTA          */
+  --radius-sm:                4px;    /* Input rectangles           */
+
+  /* ── Shadow ─────────────────────────────── */
+  --shadow-card:              0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24);
+  --shadow-nav:               0 1px 3px rgba(0,0,0,0.1), 0 2px 2px rgba(0,0,0,0.06), 0 0 2px rgba(0,0,0,0.07);
+  --shadow-frap:              0 0 6px rgba(0,0,0,0.24), 0 8px 12px rgba(0,0,0,0.14);
+
+  /* ── Spacing (rem, anchored 1rem = 16px) ── */
+  --space-1:  0.25rem;  /*  4px */
+  --space-2:  0.5rem;   /*  8px */
+  --space-3:  1rem;     /* 16px — default gutter, card padding */
+  --space-4:  1.5rem;   /* 24px — section inner, md gutter */
+  --space-5:  2rem;     /* 32px — major between-section */
+  --space-6:  2.5rem;   /* 40px — large gap, lg gutter */
+  --space-7:  3rem;     /* 48px — section-to-section */
+  --space-8:  3.5rem;   /* 56px — Frap height */
+  --space-9:  4rem;     /* 64px — widest section padding */
+
+  /* ── Letter Spacing ─────────────────────── */
+  --tracking-tight:   -0.01em;   /* Default — characteristic tight */
+  --tracking-normal:  0em;
+  --tracking-loose:   0.1em;     /* Emphasized caps */
+  --tracking-looser:  0.15em;    /* Uppercase labels */
+
+  /* ── Line Height ────────────────────────── */
+  --leading-body:     1.5;   /* Body copy */
+  --leading-compact:  1.2;   /* Display, buttons */
+
+  /* ── Transition ─────────────────────────── */
+  --transition-btn:   all 0.2s ease;
+  --transition-img:   opacity 0.3s ease-in;
+  --transition-expand: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ── Button scale ───────────────────────── */
+  --btn-active-scale: 0.95;
+
+  /* ── Gutter ─────────────────────────────── */
+  --gutter:     1rem;    /* 16px mobile  */
+  --gutter-md:  1.5rem;  /* 24px tablet  */
+  --gutter-lg:  2.5rem;  /* 40px desktop */
+
+  /* ── Shadcn / sidebar CSS variable bridge ─ */
+  --color-background:               var(--canvas, #f2f0eb);
+  --color-foreground:               var(--text, rgba(0,0,0,0.87));
+  --color-card:                     #ffffff;
+  --color-card-foreground:          rgba(0,0,0,0.87);
+  --color-popover:                  #ffffff;
+  --color-popover-foreground:       rgba(0,0,0,0.87);
+  --color-primary:                  #006241;
+  --color-primary-foreground:       #ffffff;
+  --color-secondary:                #1E3932;
+  --color-secondary-foreground:     #ffffff;
+  --color-muted:                    #f2f0eb;
+  --color-muted-foreground:         rgba(0,0,0,0.58);
+  --color-accent:                   #d4e9e2;
+  --color-accent-foreground:        #006241;
+  --color-destructive:              #c82014;
+  --color-destructive-foreground:   #ffffff;
+  --color-input:                    #d6dbde;
+  --color-ring:                     #00754A;
+  --radius-lg:                      12px;
+  --radius-md:                      8px;
+
+  --color-sidebar:                  #1E3932;
+  --color-sidebar-foreground:       rgba(255,255,255,0.70);
+  --color-sidebar-primary:          #00754A;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent:           #2b5148;
+  --color-sidebar-accent-foreground: #ffffff;
+  --color-sidebar-border:           rgba(255,255,255,0.10);
+  --color-sidebar-ring:             #00754A;
+}
+
+/* ─── CSS Custom Properties ──────────────────────────────────── */
+
+:root {
+  /* Shadcn raw vars (consumed by @theme inline above) */
+  --background:               #f2f0eb;
+  --foreground:               rgba(0,0,0,0.87);
+  --card:                     #ffffff;
+  --card-foreground:          rgba(0,0,0,0.87);
+  --popover:                  #ffffff;
+  --popover-foreground:       rgba(0,0,0,0.87);
+  --primary:                  #006241;
+  --primary-foreground:       #ffffff;
+  --secondary:                #1E3932;
+  --secondary-foreground:     #ffffff;
+  --muted:                    #f2f0eb;
+  --muted-foreground:         rgba(0,0,0,0.58);
+  --accent:                   #d4e9e2;
+  --accent-foreground:        #006241;
+  --destructive:              #c82014;
+  --destructive-foreground:   #ffffff;
+  --border:                   #d6dbde;
+  --input:                    #d6dbde;
+  --ring:                     #00754A;
+  --radius:                   12px;
+
+  --sidebar:                  #1E3932;
+  --sidebar-foreground:       rgba(255,255,255,0.70);
+  --sidebar-primary:          #00754A;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:           #2b5148;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border:           rgba(255,255,255,0.10);
+  --sidebar-ring:             #00754A;
+
+  /* Chart vars (neutral grayscale — no brand color in charts) */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.70 0 0);
+  --chart-3: oklch(0.556 0 0);
+  --chart-4: oklch(0.439 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+/* ─── Base Layer ─────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: var(--text-body); /* 16px base */
+  }
+
+  body {
+    background-color: #f2f0eb; /* Neutral Warm canvas — never pure white */
+    color: rgba(0, 0, 0, 0.87);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-tight);
+    font-size: 1rem; /* 16px body */
+  }
+
+  /* ── Headings ──────────────────────────── */
+  h1 {
+    font-size: 1.5rem;   /* 24px */
+    font-weight: 600;
+    line-height: var(--leading-compact);
+    letter-spacing: var(--tracking-tight);
+    color: #006241; /* Starbucks Green — always for h1 */
+  }
+
+  h2 {
+    font-size: 1.5rem;   /* 24px — same size as h1, different weight/color */
+    font-weight: 400;
+    line-height: var(--leading-compact);
+    letter-spacing: var(--tracking-tight);
+    color: rgba(0, 0, 0, 0.87); /* Text Black — weight difference carries hierarchy */
+  }
+
+  h3 {
+    font-size: 1.1875rem; /* 19px — Body Large */
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h4, h5, h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  p {
+    line-height: var(--leading-body);
+    color: rgba(0, 0, 0, 0.87);
+  }
+
+  a {
+    color: #00754A;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity 0.15s ease;
+  }
+  a:hover {
+    opacity: 0.8;
+  }
+
+  /* ── Images ────────────────────────────── */
+  img {
+    opacity: 0;
+    transition: var(--transition-img);
+  }
+  img.loaded,
+  img[loading="eager"] {
+    opacity: 1;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Page canvas */
+  .bg-canvas   { background-color: #f2f0eb; }
+  .bg-ceramic  { background-color: #edebe9; }
+  .bg-house    { background-color: #1E3932; }
+  .bg-accent-brand { background-color: #00754A; }
+
+  /* Text utilities */
+  .text-brand        { color: #006241; }
+  .text-brand-accent { color: #00754A; }
+  .text-house        { color: #1E3932; }
+  .text-soft         { color: rgba(0,0,0,0.58); }
+  .text-white-soft   { color: rgba(255,255,255,0.70); }
+
+  /* Card surface */
+  .card-surface {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24);
+  }
+
+  /* Button base — full pill */
+  .btn-pill {
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-compact);
+    transition: var(--transition-btn);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-pill:active {
+    transform: scale(0.95);
+  }
+
+  /* Button variants */
+  .btn-primary {
+    background: #00754A;
+    color: #ffffff;
+    border: 1px solid #00754A;
+  }
+  .btn-primary:hover { background: #006241; border-color: #006241; }
+
+  .btn-outlined {
+    background: transparent;
+    color: #00754A;
+    border: 1px solid #00754A;
+  }
+  .btn-outlined:hover { background: rgba(0,117,74,0.06); }
+
+  .btn-dark {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+  }
+
+  .btn-outlined-dark {
+    background: transparent;
+    color: rgba(0,0,0,0.87);
+    border: 1px solid rgba(0,0,0,0.87);
+  }
+
+  .btn-on-dark {
+    background: #ffffff;
+    color: #00754A;
+    border: 1px solid #ffffff;
+  }
+
+  .btn-outlined-on-dark {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+  }
+  .btn-outlined-on-dark:hover { background: rgba(255,255,255,0.10); }
+
+  /* Feature band */
+  .feature-band {
+    background-color: #1E3932;
+    color: #ffffff;
+    padding-block: var(--space-9);
+  }
+
+  /* Tracking utilities */
+  .tracking-brand  { letter-spacing: var(--tracking-tight); }
+  .tracking-loose  { letter-spacing: var(--tracking-loose); }
+  .tracking-looser { letter-spacing: var(--tracking-looser); }
+
+  /* Font family utilities */
+  .font-sans   { font-family: var(--font-sans); }
+  /**
+   * .font-serif — Lora, substitusi Lander Tall.
+   * Gunakan HANYA untuk hero/editorial headlines (bukan di dashboard/form).
+   * Ref: DESIGN.md §3 — "context-specific typeface swaps"
+   */
+  .font-serif  { font-family: var(--font-serif); }
+
+  /* Type scale utilities (DESIGN.md §3 Hierarchy) */
+  .text-micro   { font-size: var(--text-micro); }    /* 13px — captions, float-label */
+  .text-sm-ds   { font-size: var(--text-sm); }       /* 14px — button, metadata, form */
+  .text-body-ds { font-size: var(--text-body); }     /* 16px — body copy default */
+  .text-large   { font-size: var(--text-large); }    /* 19px — hero intro, feature band */
+  .text-hero-sm { font-size: var(--text-hero-sm); }  /* 28px — landing sub-headline */
+  .text-hero    { font-size: var(--text-hero); }     /* 36px — secondary hero */
+  .text-hero-lg { font-size: var(--text-hero-lg); }  /* 50px — display / largest */
+}
+
